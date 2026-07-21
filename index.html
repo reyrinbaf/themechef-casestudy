@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Theme Chef — Case Study</title>
+  <title>Nikhil Tiwari | Claude Code and Nano Banana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap"
@@ -45,7 +45,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ── PROGRESS ── */
+    /* PROGRESS */
     .progress {
       position: fixed;
       top: 0;
@@ -57,7 +57,7 @@
       transition: width 0.08s linear;
     }
 
-    /* ── NAV ── */
+    /* NAV */
     nav {
       position: fixed;
       top: 0;
@@ -118,14 +118,14 @@
       color: var(--ink);
     }
 
-    /* ── WRAP ── */
+    /* WRAP */
     .wrap {
       max-width: var(--max);
       margin: 0 auto;
       padding: 0 var(--pad);
     }
 
-    /* ── PAGE HEADER ── */
+    /* PAGE HEADER */
     .page-header {
       padding-top: 96px;
       padding-bottom: 0;
@@ -216,7 +216,7 @@
       line-height: 1.5;
     }
 
-    /* ── HERO IMAGE ── */
+    /* HERO IMAGE */
     .hero-ph {
       background: var(--bg);
       border-bottom: 1px solid var(--rule);
@@ -236,7 +236,69 @@
       gap: 10px;
     }
 
-    /* ── PLACEHOLDER ── */
+    /* HORIZONTAL GALLERY (scroll-hijack) */
+    .hscroll-section {
+      position: relative;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s ease forwards;
+    }
+
+    .hscroll-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hscroll-track {
+      display: flex;
+      gap: 32px;
+      padding: 0 var(--pad);
+      will-change: transform;
+    }
+
+    .hscroll-item {
+      flex: 0 0 auto;
+      height: 80vh;
+      aspect-ratio: 210 / 297;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .hscroll-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .hscroll-sticky {
+        position: static;
+        height: auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding: 24px 0;
+      }
+
+      .hscroll-track {
+        transform: none !important;
+      }
+
+      .hscroll-item {
+        height: 56vh;
+        scroll-snap-align: start;
+      }
+    }
+
+    /* PLACEHOLDER */
     .ph {
       width: 100%;
       background: var(--bg);
@@ -284,12 +346,12 @@
       margin-top: 8px;
     }
 
-    /* ── EDITORIAL SECTION ── */
+    /* EDITORIAL SECTION */
     .editorial {
       display: grid;
       grid-template-columns: var(--col-left) 1fr;
       gap: 0 var(--gap);
-      padding: 72px 0;
+      padding: 96px 0;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -324,18 +386,18 @@
     }
 
     .ed-right h3 {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink);
-      margin: 32px 0 8px;
+      margin: 44px 0 12px;
       letter-spacing: 0;
     }
 
     .ed-right p {
-      font-size: 15px;
+      font-size: 17px;
       color: #333;
-      line-height: 1.75;
-      margin-bottom: 16px;
+      line-height: 1.85;
+      margin-bottom: 24px;
     }
 
     .ed-right p:last-child {
@@ -347,17 +409,17 @@
       color: var(--ink);
     }
 
-    /* ── STATS ── */
+    /* STATS */
     .stat-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
-      margin: 28px 0;
+      margin: 36px 0;
     }
 
     .stat-item {
-      padding: 20px 24px 20px 0;
+      padding: 26px 24px 26px 0;
       border-right: 1px solid var(--rule);
     }
 
@@ -383,42 +445,42 @@
     }
 
     .stat-desc {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--soft);
-      line-height: 1.4;
+      line-height: 1.55;
     }
 
-    /* ── CALLOUT ── */
+    /* CALLOUT */
     .callout {
       border-left: 2px solid var(--ink);
-      padding: 14px 18px;
-      margin: 24px 0;
+      padding: 20px 24px;
+      margin: 32px 0;
       background: var(--bg);
     }
 
     .callout p {
-      font-size: 14px;
+      font-size: 16px;
       color: var(--ink);
       font-style: italic;
       margin: 0;
-      line-height: 1.65;
+      line-height: 1.8;
     }
 
-    /* ── PULL QUOTE ── */
+    /* PULL QUOTE */
     .pull-quote {
-      padding: 32px 0;
+      padding: 40px 0;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
-      margin: 32px 0;
+      margin: 40px 0;
     }
 
     .pull-quote p {
-      font-size: clamp(17px, 2vw, 24px);
+      font-size: clamp(19px, 2.2vw, 26px);
       font-weight: 400;
-      line-height: 1.4;
+      line-height: 1.55;
       color: var(--ink);
       letter-spacing: -0.01em;
-      margin: 0 0 10px;
+      margin: 0 0 14px;
     }
 
     .pull-quote .attr {
@@ -429,9 +491,9 @@
       color: var(--soft);
     }
 
-    /* ── STEPS ── */
+    /* STEPS */
     .steps {
-      margin: 20px 0;
+      margin: 28px 0;
       border-top: 1px solid var(--rule);
     }
 
@@ -444,7 +506,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 15px 0;
+      padding: 20px 0;
       user-select: none;
     }
 
@@ -458,7 +520,7 @@
 
     .step-title {
       flex: 1;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 400;
       color: var(--ink);
     }
@@ -482,14 +544,14 @@
     }
 
     .step.open .step-body {
-      max-height: 200px;
+      max-height: 300px;
     }
 
     .step-body p {
-      font-size: 13px;
+      font-size: 15px;
       color: var(--soft);
-      padding-bottom: 14px;
-      line-height: 1.65;
+      padding-bottom: 20px;
+      line-height: 1.8;
       margin: 0;
     }
 
@@ -506,16 +568,16 @@
       text-transform: uppercase;
     }
 
-    /* ── COMPARE ── */
+    /* COMPARE */
     .compare {
       display: grid;
       grid-template-columns: 1fr 1fr;
       border: 1px solid var(--rule);
-      margin: 20px 0;
+      margin: 28px 0;
     }
 
     .compare-col {
-      padding: 22px;
+      padding: 26px;
     }
 
     .compare-col+.compare-col {
@@ -547,9 +609,9 @@
     }
 
     .compare-item {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--mid);
-      padding: 7px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--rule);
       display: flex;
       align-items: flex-start;
@@ -557,7 +619,7 @@
     }
 
     .compare-item::before {
-      content: '—';
+      content: '•';
       font-family: 'DM Mono', monospace;
       font-size: 10px;
       color: #ccc;
@@ -574,10 +636,10 @@
       border-bottom: none;
     }
 
-    /* ── DECISION LOG ── */
+    /* DECISION LOG */
     .decision-log {
       border: 1px solid var(--rule);
-      margin: 20px 0;
+      margin: 28px 0;
     }
 
     .dl-header {
@@ -606,8 +668,8 @@
     }
 
     .dl-cell {
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 14px 16px;
+      font-size: 14px;
       color: var(--mid);
       border-right: 1px solid var(--rule);
     }
@@ -645,14 +707,14 @@
       color: #1a3a8a;
     }
 
-    /* ── AGENT FLOW ── */
+    /* AGENT FLOW */
     .agent-flow {
       display: flex;
       align-items: flex-start;
-      margin: 20px 0;
+      margin: 28px 0;
       background: var(--bg);
       border: 1px solid var(--rule);
-      padding: 24px 20px;
+      padding: 28px 24px;
       overflow-x: auto;
       gap: 0;
     }
@@ -736,11 +798,11 @@
       margin-top: 10px;
     }
 
-    /* ── FEATURE BLOCKS ── */
+    /* FEATURE BLOCKS */
     .feature-block {
       border: 1px solid var(--rule);
-      padding: 22px;
-      margin: 14px 0;
+      padding: 28px;
+      margin: 20px 0;
     }
 
     .feature-tag {
@@ -778,7 +840,7 @@
       color: #1a3a8a;
     }
 
-    /* ── FOUR STYLES ── */
+    /* FOUR STYLES */
     .four-styles {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -813,15 +875,15 @@
       text-transform: uppercase;
     }
 
-    /* ── CONTROLS DEMO ── */
+    /* CONTROLS DEMO */
     .controls-demo {
       background: var(--bg);
       border: 1px solid var(--rule);
-      padding: 18px;
-      margin: 14px 0;
+      padding: 22px;
+      margin: 18px 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
 
     .ctrl-row {
@@ -856,6 +918,7 @@
 
     input[type="range"] {
       -webkit-appearance: none;
+      appearance: none;
       width: 100%;
       height: 2px;
       background: var(--rule);
@@ -900,19 +963,19 @@
       text-align: center;
     }
 
-    /* ── LEARNINGS ── */
+    /* LEARNINGS */
     .learnings {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1px;
       background: var(--rule);
       border: 1px solid var(--rule);
-      margin: 20px 0;
+      margin: 28px 0;
     }
 
     .learning-card {
       background: var(--white);
-      padding: 22px;
+      padding: 28px;
       transition: background 0.15s;
       cursor: default;
     }
@@ -930,13 +993,13 @@
     }
 
     .learning-card p {
-      font-size: 13px;
+      font-size: 15px;
       color: var(--mid);
-      line-height: 1.6;
+      line-height: 1.75;
       margin: 0;
     }
 
-    /* ── SCROLL REVEAL ── */
+    /* SCROLL REVEAL */
     .reveal {
       opacity: 0;
       transform: translateY(14px);
@@ -960,7 +1023,7 @@
       transition-delay: 0.24s;
     }
 
-    /* ── FOOTER ── */
+    /* FOOTER */
     footer {
       border-top: 1px solid var(--rule);
       padding: 28px 0;
@@ -994,7 +1057,7 @@
       }
     }
 
-    /* ── RESPONSIVE ── */
+    /* RESPONSIVE */
     @media (max-width: 900px) {
       :root {
         --col-left: 160px;
@@ -1041,7 +1104,7 @@
       .editorial {
         grid-template-columns: 1fr;
         gap: 16px;
-        padding: 48px 0;
+        padding: 64px 0;
       }
 
       .ed-left {
@@ -1163,32 +1226,40 @@
       <div class="breadcrumb">
         <a href="https://nikhiltiwaridesign.framer.website/">All work</a>
         <span class="sep">/</span>
-        <span class="cur">Theme Chef</span>
+        <span class="cur">Claude Code + Nano Banana</span>
         <span class="sep">·</span>
-        <span>8 min read</span>
+        <span>5 min read</span>
       </div>
-      <h1>Theme Chef: Generate invoice themes in minutes</h1>
+      <h1>How I Automated weeks worth of work.</h1>
       <div class="meta-grid">
         <div class="meta-item">
-          <div class="meta-label">Role</div>
-          <div class="meta-value">Design Engineer</div>
+          <div class="meta-label">Team</div>
+          <div class="meta-value">Me, My 2 brain cells and Claude Code ($20 Subs)</div>
         </div>
         <div class="meta-item">
           <div class="meta-label">Tools</div>
-          <div class="meta-value">Claude Code, Figma</div>
+          <div class="meta-value">Claude Code, Gemini Nano Banana, Cursor</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Type</div>
-          <div class="meta-value">Internal tooling · AI Workflow</div>
+          <div class="meta-label">Type & Timeline</div>
+          <div class="meta-value">Internal tooling | 2 Afternoons</div>
         </div>
       </div>
     </header>
   </div>
 
-  <!-- HERO IMAGE -->
-  <div class="hero-ph">
-    <img src="./images/hero-img.png" alt="hero" style="width: 100%;">
-  </div>
+  <!-- HORIZONTAL GALLERY -->
+  <section class="hscroll-section" id="gallerySection">
+    <div class="hscroll-sticky">
+      <div class="hscroll-track" id="hscrollTrack">
+        <div class="hscroll-item"><img src="./images/theme-img-1.png" alt="Theme variation preview 1"></div>
+        <div class="hscroll-item"><img src="./images/theme-img-2.png" alt="Theme variation preview 2"></div>
+        <div class="hscroll-item"><img src="./images/theme-img-3.png" alt="Theme variation preview 3"></div>
+        <div class="hscroll-item"><img src="./images/theme-img-4.png" alt="Theme variation preview 4"></div>
+        <div class="hscroll-item"><img src="./images/theme-img-5.png" alt="Theme variation preview 4"></div>
+      </div>
+    </div>
+  </section>
 
   <div class="wrap">
 
@@ -1196,18 +1267,19 @@
     <section id="context" class="editorial">
       <div class="ed-left reveal">
         <div class="ed-lbl">Context</div>
-        <div class="ed-title">10× faster theme creation</div>
+        <div class="ed-title">TL;DR</div>
       </div>
       <div class="ed-right">
-        <p class="reveal">MyBillBook is an invoicing SaaS for Indian SMBs. Around festivals, regional campaigns, and
-          seasonal offers, businesses want their invoices to feel on-brand — not just functional. So we built a "themes"
-          feature: decorative overlays that sit on top of invoice layouts, adding imagery and personality without
-          breaking readability.</p>
-        <p class="reveal">Nine invoice layouts. Two sizes each — A4 and A5. That's 18 image combinations to handle for
-          every single new theme.</p>
+        <p class="reveal"><strong>What: </strong> Design tool that generates decorative "theme"
+          overlays for 9 layout templates, in A4 and A5 sizes, that's 18 image combinations per theme. Built solo
+          using Claude Code with a multi-agent workflow: PRD, Dev, QA, and Reviewer agents.</p>
+        <p class="reveal"><strong>Why: </strong> Making one theme took a slow, five-step manual process. It
+          needed Figma access and design know-how, so only designers could do it, and the whole process depended on
+          one person to get it done.</p>
+        <p class="reveal"><strong>Result: </strong> Nano Banana now generates four ready-to-use variations, in both A4 and A5, from a single prompt. The product's existing preview logic handles the review. One click ships it.<strong> 9 steps become 1 prompt and 1 click.</strong></p>
         <div class="stat-row reveal">
           <div class="stat-item">
-            <div class="stat-big">10×</div>
+            <div class="stat-big">10x</div>
             <div class="stat-desc">Faster theme creation<br>~20 min vs. half a day</div>
           </div>
           <div class="stat-item">
@@ -1219,10 +1291,9 @@
             <div class="stat-desc">Manual saves required<br>was 9 per theme</div>
           </div>
         </div>
-        <div class="ph medium reveal">
-          <img src="./images/multiple-theme-preview.jpg" alt="A4 and A5" style="width: 100%;">
+        <div class="ph medium reveal" style="padding-top: 90px;">
+          <img src="./images/multiple-theme-preview.jpg" alt="A4 and A5" style="width: 100%; ">
         </div>
-        <p class="ph-cap reveal">The 9 invoice templates, each requiring A4 and A5 sized overlay images</p>
       </div>
     </section>
 
@@ -1230,64 +1301,63 @@
     <section id="problem" class="editorial">
       <div class="ed-left reveal">
         <div class="ed-lbl">Problem</div>
-        <div class="ed-title">A five-step process of patience</div>
+        <div class="ed-title">Why</div>
       </div>
       <div class="ed-right">
-        <p class="reveal">Before Theme Chef, building a theme wasn’t broken—but it was overly complex, dependent on
-          multiple tools, hidden knowledge, and manual effort.</p>
+        <p class="reveal">Before this tool existed, building a theme was slow and it a lot of manual work. Here we use to create themes back in old age.</p>
         <p class="reveal"
           style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--soft);">
-          ↓ Click each step to see what went wrong</p>
+          ↓ Click to see why we needed a tool</p>
         <div class="steps reveal">
           <div class="step" onclick="toggleStep(this)">
             <div class="step-head"><span class="step-num">01</span><span class="step-title">Design the image in
                 Figma</span><span class="step-plus">+</span></div>
             <div class="step-body">
-              <p>Size it correctly for A4 and A5 — different dimensions for each. Make sure invoice text stays readable
-                when the image is overlaid. Requires design tool access and layout knowledge.<br><span
-                  class="pain-tag">Design bottleneck</span></p>
+              <p>You had to size it correctly for A4 and A5, which are different dimensions. You also had to make
+                sure the text underneath stayed readable once the image was placed on top. This needed design tool
+                access and knowledge of the layout.<br><span class="pain-tag">Design bottleneck</span></p>
             </div>
           </div>
           <div class="step" onclick="toggleStep(this)">
-            <div class="step-head"><span class="step-num">02</span><span class="step-title">Run the AI co-pilot — for
+            <div class="step-head"><span class="step-num">02</span><span class="step-title">Run the AI co-pilot for
                 each layout</span><span class="step-plus">+</span></div>
             <div class="step-body">
-              <p>Use our in-house CSS generation tool to inject the image and set header/footer colors. Repeat this nine
-                times — once per layout. Each run required a specific prompt and careful review.<br><span
-                  class="pain-tag">9× repetitive AI calls</span></p>
+              <p>Then you'd use our in-house CSS tool to add the image and set the header and footer colors. You had
+                to repeat this nine times, once for each layout. Every run needed its own prompt and a careful
+                review.<br><span class="pain-tag">9x repetitive AI calls</span></p>
             </div>
           </div>
           <div class="step" onclick="toggleStep(this)">
             <div class="step-head"><span class="step-num">03</span><span class="step-title">Manually save each
                 layout</span><span class="step-plus">+</span></div>
             <div class="step-body">
-              <p>After configuring each layout, you had to click Save before moving on. Miss one click and that layout's
-                progress is gone — no autosave, no bulk action, no warning.<br><span class="pain-tag">Single biggest
-                  failure point</span></p>
+              <p>After setting up each layout, you had to click Save before moving to the next one. If you missed
+                that click, the layout's progress was gone. There was no autosave, no bulk save, and no
+                warning.<br><span class="pain-tag">Single biggest failure point</span></p>
             </div>
           </div>
           <div class="step" onclick="toggleStep(this)">
-            <div class="step-head"><span class="step-num">04</span><span class="step-title">Export, repackage, add the
-                banner</span><span class="step-plus">+</span></div>
+            <div class="step-head"><span class="step-num">04</span><span class="step-title">Export, repackage, add
+                the banner</span><span class="step-plus">+</span></div>
             <div class="step-body">
-              <p>Log into admin, pull a ZIP, unzip it locally, add the marketing banner image manually, rezip, verify
-                the file structure. Entirely manual file wrangling.<br><span class="pain-tag">Manual
-                  post-processing</span></p>
+              <p>Next, you'd log into admin, download a ZIP file, and unzip it on your computer. Then you'd manually
+                add the marketing banner image, zip it back up, and check the file structure was right. All of this
+                was manual file work.<br><span class="pain-tag">Manual post-processing</span></p>
             </div>
           </div>
           <div class="step" onclick="toggleStep(this)">
-            <div class="step-head"><span class="step-num">05</span><span class="step-title">Push to production via admin
-                panel</span><span class="step-plus">+</span></div>
+            <div class="step-head"><span class="step-num">05</span><span class="step-title">Push to production via
+                admin panel</span><span class="step-plus">+</span></div>
             <div class="step-body">
-              <p>Upload the final ZIP through the admin panel to make the theme live. If anything was wrong in the
-                structure, you'd find out here — and start over.<br><span class="pain-tag">No validation until the
-                  end</span></p>
+              <p>Finally, you'd upload that ZIP through the admin panel to make the theme live. If anything in the
+                structure was wrong, this is where you'd find out, and you'd have to start over.<br><span
+                  class="pain-tag">No validation until the end</span></p>
             </div>
           </div>
         </div>
         <div class="callout reveal">
-          <p>It took hours of repetitive work to ship one theme, and the workflow wasn’t transferable—others depended on
-            me to get it done.</p>
+          <p>Shipping one theme took hours of repetitive work. And the process wasn't something I could hand off.
+            Everyone depended on me to get it done.</p>
         </div>
       </div>
     </section>
@@ -1296,30 +1366,24 @@
     <section id="insight" class="editorial">
       <div class="ed-left reveal">
         <div class="ed-lbl">Insight</div>
-        <div class="ed-title">AI where it matters. Static where it doesn't.</div>
+        <div class="ed-title">Thinkinggg...</div>
       </div>
       <div class="ed-right">
-        <p class="reveal">I'd been using our old co-pilot to try generating CSS per layout with a generic approach —
-          feeding prompts, tweaking output, repeating nine times. This felt like progress until I actually looked at
-          what was coming out.</p>
-        <p class="reveal">The CSS structure was nearly identical every single time. Same properties, same patterns —
-          just different image paths and color values. I was engineering complexity into a problem that was essentially
-          deterministic. The right answer wasn't a smarter prompt. It was a better question.</p>
-        <div class="pull-quote reveal">
-          <p>The CSS didn't need to be generated — it needed to be templated. I replaced the old co-pilot loop with
-            Claude Sonnet, which generates the final CSS in one shot from a structured template and user inputs.
-            Reliable, fast, no nine-step repeat.</p>
-          <div class="attr">The architectural pivot — Claude Sonnet for CSS generation</div>
-        </div>
-        <p class="reveal">The shift: instead of prompting an AI to write CSS from scratch each time, I defined the
-          template structure and had Sonnet fill in the values — image paths, opacity, header and footer colors — from
-          what the user set in the UI. One model call. All nine layouts. Done.</p>
-        <p class="reveal">Where AI truly earns its place in Theme Chef is image generation. Users who don't have a
-          pre-designed image can describe what they want, and the tool generates four style variations using an AI image
-          model — they pick the one that fits.</p>
-        <h3 class="reveal">Design decision log</h3>
+        <p class="reveal">I'd been using our old co-pilot to generate CSS for each layout. I'd feed it a prompt,
+          tweak the output, and repeat that nine times. when I looked closely...</p>
+        <p class="reveal">The CSS structure was almost identical every time. Same properties, same patterns, just
+          different image paths and colors.</p>
+        <!-- <div class="pull-quote reveal">
+          <p>The CSS didn't need to be generated. It needed to be templated. So I created a simple library of CSS snippet for each layout and skips the nine-steps.</p>
+          <div class="attr">Me and My Brain quotes</div>
+        </div> -->
+        <p class="reveal">Here's the shift. Instead of asking an AI to write CSS from scratch every time, I defined
+          the template structure myself. Let AI fill in the values (image paths, opacity, header and
+          footer colors) which user can also adjust. Done.</p>
+        <p class="reveal">Where AI really earns its place is image generation. If a user doesn't have a ready-made
+          image, they can describe what they want. The tool then generates four style variations using <strong>Gemini Nano Banana</strong> and they pick whichever one fits best.</p>
         <div class="decision-log reveal">
-          <div class="dl-header">Theme Chef · Technical Decisions</div>
+          <div class="dl-header">Technical Decisions</div>
           <div class="dl-row dl-head">
             <div class="dl-cell">Decision</div>
             <div class="dl-cell">Considered</div>
@@ -1327,25 +1391,25 @@
           </div>
           <div class="dl-row">
             <div class="dl-cell">CSS generation</div>
-            <div class="dl-cell">Old co-pilot, 9× manual calls</div>
-            <div class="dl-cell"><span class="badge badge-blue">Claude Sonnet</span> — 1 call, template + user values
+            <div class="dl-cell">Old co-pilot, 9x manual calls</div>
+            <div class="dl-cell"><span class="badge badge-blue">Claude Sonnet</span> 1 call, template + user values
             </div>
           </div>
           <div class="dl-row">
             <div class="dl-cell">Image creation</div>
-            <div class="dl-cell">Figma only</div>
-            <div class="dl-cell"><span class="badge badge-green">Kept + extended</span> — added AI prompt path, 4 styles
-            </div>
+            <div class="dl-cell">Envato + Figma</div>
+            <div class="dl-cell"><span class="badge badge-blue">Gemini Nano Banana</span> added an AI prompt path,
+              4 variation</div>
           </div>
           <div class="dl-row">
             <div class="dl-cell">Layout preview</div>
             <div class="dl-cell">Static screenshots</div>
-            <div class="dl-cell"><span class="badge badge-green">Micro-frontend</span> — real overlay rendering</div>
+            <div class="dl-cell"><span class="badge badge-green">Micro-frontend</span> real overlay rendering</div>
           </div>
           <div class="dl-row">
             <div class="dl-cell">Output format</div>
             <div class="dl-cell">Manual ZIP assembly</div>
-            <div class="dl-cell"><span class="badge badge-green">Auto-generated ZIP</span> — upload-ready</div>
+            <div class="dl-cell"><span class="badge badge-green">Auto-generated ZIP</span> ready to upload</div>
           </div>
         </div>
       </div>
@@ -1355,21 +1419,23 @@
     <section id="solution" class="editorial">
       <div class="ed-left reveal">
         <div class="ed-lbl">Solution</div>
-        <div class="ed-title">One input. One ZIP. Done.</div>
+        <div class="ed-title">What</div>
       </div>
       <div class="ed-right">
-        <p class="reveal">With Theme Chef, input your idea or images, adjust the overlay, and generate. You get a fully packaged ZIP with all layouts and assets in place.</p>
+        <p class="reveal">Type in your idea or upload images, adjust the overlay, and hit generate. You get back a
+          fully packaged ZIP with every layout and asset in place.</p>
         <div class="ph medium reveal">
-          <img src="./images/theme-layout-custom.png" alt="Theme Chef UI" style="width: 100%;">
+          <img src="./images/theme-layout-custom.png" alt="Theme generation UI" style="width: 100%;">
         </div>
-        <p class="ph-cap reveal">The Theme Chef interface — prompt or upload, tune, generate</p>
+        <p class="ph-cap reveal">The interface: prompt or upload, tune, then generate</p>
 
         <div class="feature-block reveal">
-          <div class="feature-tag"><span class="feat-pill ai">✦ AI</span> Path 1 — Generate from a prompt</div>
-          <p style="font-size:14px;color:var(--mid);line-height:1.65;margin-bottom:12px;">Type a description — "festive
-            Diwali theme, warm golds and reds, diyas in the corner" — and the tool calls an AI image model that returns
-            <strong style="color:var(--ink)">four style variations</strong>. Different moods, different compositions,
-            all properly sized for A4 and A5. You pick the one that fits. ̰
+          <div class="feature-tag"><span class="feat-pill ai">✦ AI</span> Path 1: Generate from a prompt</div>
+          <p style="font-size:16px;color:var(--mid);line-height:1.8;margin-bottom:18px;">Type a description,
+            something like "festive Diwali theme, warm golds and reds, diyas in the corner." The tool sends that to
+            an AI image model, which returns <strong style="color:var(--ink)">four style variations</strong>. Each
+            one has a different mood and composition, and all are sized correctly for A4 and A5. You just pick the
+            one that fits.
           </p>
           <div class="four-styles">
             <div class="style-card">
@@ -1400,19 +1466,20 @@
         </div>
 
         <div class="feature-block reveal">
-          <div class="feature-tag"><span class="feat-pill upload">↑ Upload</span> Path 2 — Bring your own image</div>
-          <p style="font-size:14px;color:var(--mid);line-height:1.65;margin:0;">Already have a design from Figma or an
-            approved image? Upload your A4 and A5 files directly. Theme Chef handles everything from that point — no
-            Figma access required for the person running it.</p>
+          <div class="feature-tag"><span class="feat-pill upload">↑ Upload</span> Path 2: Bring your own image</div>
+          <p style="font-size:16px;color:var(--mid);line-height:1.8;margin:0;">Already have a design from Figma, or
+            an approved image? Just upload your A4 and A5 files directly. The tool takes care of everything from
+            there. The person running it doesn't even need Figma access.</p>
         </div>
 
         <div class="feature-block reveal">
           <div class="feature-tag"><span class="feat-pill controls">⊙ Controls</span> Tune the overlay live</div>
-          <p style="font-size:14px;color:var(--mid);line-height:1.65;margin-bottom:12px;">Once an image is in —
-            generated or uploaded — users can adjust the overlay directly in the preview. <strong
-              style="color:var(--ink)">Opacity slider</strong> controls how strongly the image shows through. <strong
-              style="color:var(--ink)">Header and footer color pickers</strong> let you match accent colors to the image
-            or brand palette. The live preview renders via the actual Invoice Module micro-frontend.</p>
+          <p style="font-size:16px;color:var(--mid);line-height:1.8;margin-bottom:18px;">Once an image is in,
+            whether generated or uploaded, users can adjust the overlay right in the preview. The <strong
+              style="color:var(--ink)">opacity slider</strong> controls how strongly the image shows through. The
+            <strong style="color:var(--ink)">header and footer color pickers</strong> let you match accent colors
+            to the image or the brand palette. The live preview runs on the platform's own rendering
+            micro-frontend, so what you see is real.</p>
           <div class="controls-demo">
             <div class="ctrl-row">
               <div class="ctrl-label"><span>Overlay opacity</span><span class="ctrl-val" id="opVal">65%</span></div>
@@ -1431,7 +1498,7 @@
                 <span class="sw" style="background:#7c3a8c;" onclick="setSw(this,'hSw')"></span>
               </div>
             </div>
-            <div class="ctrl-note">↑ Interactive demo — try adjusting</div>
+            <div class="ctrl-note">↑ Try the demo above</div>
           </div>
         </div>
 
@@ -1458,18 +1525,19 @@
         </div>
 
         <h3 class="reveal">Key design decisions</h3>
-        <p class="reveal"><strong>Sonnet for CSS, not scratch generation.</strong> Claude Sonnet generates the final CSS
-          from a structured template and the values a user sets — image paths, opacity, header and footer colors. One
-          model call covers all nine layouts. Reliable, fast, and predictable output every time.</p>
-        <p class="reveal"><strong>AI image gen with four style variants.</strong> Offering one image output and asking
-          someone to re-prompt if they don't like it creates friction. Four variants in one shot gives the user real
-          choice without burning extra calls or time.</p>
-        <p class="reveal"><strong>Live overlay controls.</strong> Opacity and color weren't afterthoughts — they're core
-          to whether the theme actually works. Making them interactive in the preview meant the user could tune the
-          output before generating the ZIP, not after uploading to production and realizing something was off.</p>
-        <p class="reveal"><strong>Micro-frontend for real previews.</strong> The Invoice Module requires a
-          micro-frontend to render overlay previews across all 9 templates. Instead of faking it with screenshots, I
-          wired that up directly — what you see in the tool is what ships.</p>
+        <p class="reveal"><strong>Sonnet for CSS, not generation from scratch.</strong> Claude Sonnet builds the
+          final CSS from a structured template and the values a user sets, like image paths, opacity, and header
+          and footer colors. One model call covers all nine layouts. The output is reliable, fast, and predictable
+          every time.</p>
+        <p class="reveal"><strong>AI image generation with four style variants.</strong> Giving someone just one
+          image and asking them to re-prompt if they don't like it creates friction. Four variants in one shot
+          gives real choice, without wasting extra calls or time.</p>
+        <p class="reveal"><strong>Live overlay controls.</strong> Opacity and color aren't small details. They
+          decide whether a theme actually works. Making them interactive in the preview means users can fine-tune
+          the result before generating the ZIP, instead of finding out something's off after it's already live.</p>
+        <p class="reveal"><strong>Micro-frontend for real previews.</strong> Rendering overlay previews across all
+          9 templates needs a micro-frontend. Instead of faking it with screenshots, I wired it up directly. What
+          you see in the tool is what actually ships.</p>
       </div>
     </section>
 
@@ -1477,15 +1545,16 @@
     <section id="build" class="editorial">
       <div class="ed-left reveal">
         <div class="ed-lbl">How I built it</div>
-        <div class="ed-title">Claude Code, agents, and what I'd do differently</div>
+        <div class="ed-title">How</div>
       </div>
       <div class="ed-right">
-        <p class="reveal">I built Theme Chef solo using Claude Code. Before writing a line, I put all the context —
-          architecture notes, the existing invoice module structure, the co-pilot's CSS patterns — into a single
-          markdown file, then wrote a clean CLAUDE.md to give the project structure and direction.</p>
+        <p class="reveal">I built this tool solo using Claude Code. Before writing a single line, I gathered all
+          the context I had. Architecture notes, the existing layout rendering structure, and the co-pilot's CSS
+          patterns all went into one markdown file. Then I wrote a clean CLAUDE.md to give the project clear
+          structure and direction.</p>
         <h3 class="reveal">The agent workflow</h3>
-        <p class="reveal">I structured the build around four specialized agents, each owning a scoped slice of the
-          problem. But there was a bit missing in QA agent</p>
+        <p class="reveal">I structured the build around four specialized agents, each one owning a clear slice of
+          the problem. But something was missing in how the QA agent fit in.</p>
         <div class="agent-flow reveal">
           <div class="agent-node">
             <div class="agent-bubble">📋</div>
@@ -1508,28 +1577,28 @@
             <div class="agent-lbl">Reviewer<br>Agent</div>
           </div>
         </div>
-        <p class="agent-note reveal">QA ran before I reviewed the build — burned tokens on unfinished work</p>
+        <p class="agent-note reveal">QA ran before I reviewed the build, which burned tokens on work that wasn't
+          even finished</p>
         <h3 class="reveal">What worked</h3>
-        <p class="reveal">Breaking the problem into dependency-ordered steps before touching code meant agents had real
-          constraints to work within — not open-ended mandates. Context upfront, in a single markdown file, made a
-          meaningful difference. The agents understood the constraints of the existing architecture instead of inventing
-          their own.</p>
+        <p class="reveal">Breaking the problem into ordered steps before writing any code meant the agents had real
+          constraints to work within, instead of open-ended instructions. Giving them context upfront, in one
+          markdown file, made a real difference. The agents understood the limits of the existing architecture
+          instead of inventing their own rules.</p>
         <h3 class="reveal">What I'd do differently</h3>
-        <p class="reveal">The QA agent ran before I had reviewed the build. That meant it tested from scratch and burned
-          tokens on things that weren't finalized. I should have built a lightweight test flow first, confirmed it with
-          my own eyes, then handed it to QA. That one sequencing mistake cost more than I expected.</p>
+        <p class="reveal">The QA agent ran before I'd even reviewed the build. That meant it tested things from
+          scratch and burned tokens on work that wasn't finished yet. I should have built a lightweight test flow
+          first, checked it myself, and only then handed it off to QA. That one sequencing mistake cost more than
+          I expected.</p>
         <div class="callout reveal">
-          <p><strong>The lesson:</strong> build a test flow before running agents at scale. AI calls cost tokens —
-            confirm the shape of the problem is right before you let agents run at depth.</p>
+          <p><strong>The lesson:</strong> build a test flow before running agents at scale. AI calls cost tokens,
+            so confirm you've got the shape of the problem right before letting agents run deep.</p>
         </div>
-        <p class="reveal">I also let Claude generate the agent structure without checking edge cases myself. A few
-          assumptions slipped through that I had to untangle later. The takeaway: agents are excellent at execution, but
-          you still have to own the edges.</p>
-        <div class="ph short reveal" style="margin-top:20px;">
+        <p class="reveal">I also let Claude generate the agent structure without checking the edge cases myself. A
+          few bad assumptions slipped through, and I had to untangle them later. The takeaway: agents are great at
+          execution, but you still have to own the edges yourself.</p>
+        <div class="ph short reveal" style="margin-top:100px;">
           <img src="./images/claude-file-preview.jpg" alt="CLAUDE.md structure" style="width: 100%;">
-          <span>CLAUDE.md structure + agent breakdown</span>
         </div>
-        <p class="ph-cap reveal">The CLAUDE.md file that gave agents shared context and direction</p>
       </div>
     </section>
 
@@ -1537,21 +1606,22 @@
     <section id="impact" class="editorial">
       <div class="ed-left reveal">
         <div class="ed-lbl">Impact</div>
-        <div class="ed-title">25+ themes shipped. Pipeline isn't a bottleneck anymore.</div>
+        <div class="ed-title">Life Now</div>
       </div>
       <div class="ed-right">
-        <p class="reveal">Since launching Theme Chef, over 25 themes have been created. Before the tool existed, I'd
-          shipped a handful over a much longer stretch — because every theme meant half a day I had to find room for.
-        </p>
-        <p class="reveal">Marketing and PMs now run the tool themselves for straightforward themes. Designers still
-          handle cases that need visual judgment, but they're no longer stuck managing a manual pipeline to get images
-          into a ZIP.</p>
-        <p class="reveal">The bigger change is less visible: themes are no longer something we think twice about doing.
-          The friction was high enough that requests would sit in the backlog for weeks. Now they ship the same day.</p>
+        <p class="reveal">Since launching this tool, over 25 themes have been created. Before it existed, I'd only
+          shipped a handful, spread over a much longer stretch, because every theme meant finding half a day
+          somewhere in my schedule.</p>
+        <p class="reveal">Marketing and PMs now run the tool themselves for the straightforward themes. Designers
+          still step in for cases that need visual judgment, but they're no longer stuck managing a manual pipeline
+          just to get images into a ZIP.</p>
+        <p class="reveal">The bigger change is harder to see. Themes aren't something we think twice about anymore.
+          The old friction was high enough that requests would sit in the backlog for weeks. Now they ship the
+          same day.</p>
         <div class="pull-quote reveal">
-          <p>Removing yourself as the single point of failure is as much a product decision as it is an engineering one.
-          </p>
-          <div class="attr">The real outcome of Theme Chef</div>
+          <p>Removing yourself as the single point of failure is as much a product decision as it is an
+            engineering one.</p>
+          <div class="attr">The real outcome</div>
         </div>
       </div>
     </section>
@@ -1560,28 +1630,28 @@
     <section id="learnings" class="editorial" style="border-bottom:none;">
       <div class="ed-left reveal">
         <div class="ed-lbl">Reflection</div>
-        <div class="ed-title">What I actually learned</div>
+        <div class="ed-title">Noted</div>
       </div>
       <div class="ed-right">
         <div class="learnings">
           <div class="learning-card reveal">
             <div class="learning-num">01</div>
-            <p>Before reaching for AI generation, check if the output is actually variable. Static + UI often beats
-              dynamic + model for internal tooling.</p>
+            <p>Before reaching for AI generation, check if the output actually needs to vary. A static template
+              with good UI controls often beats a dynamic model, especially for internal tools.</p>
           </div>
           <div class="learning-card reveal d1">
             <div class="learning-num">02</div>
-            <p>The real problem wasn't the design — it was the pipeline. Solving design without solving the pipeline
-              would have changed nothing.</p>
+            <p>The real problem was never the design. It was the pipeline. Fixing the design without fixing the
+              pipeline would have changed nothing.</p>
           </div>
           <div class="learning-card reveal d2">
             <div class="learning-num">03</div>
-            <p>When using AI agents: sequence matters. Build a test flow before running agents at depth. Confirm the
-              shape before paying for depth.</p>
+            <p>When using AI agents, sequence matters. Build a test flow before running agents at depth. Confirm
+              the shape of the problem before you pay for that depth.</p>
           </div>
           <div class="learning-card reveal d3">
             <div class="learning-num">04</div>
-            <p>Agents execute well; they don't inherently know what matters most to you. Own the edges yourself — don't
+            <p>Agents execute well, but they don't know what matters most to you. Own the edges yourself. Don't
               delegate judgment.</p>
           </div>
         </div>
@@ -1592,7 +1662,7 @@
 
   <footer>
     <div class="footer-inner">
-      <p>Theme Chef · Design Engineering</p>
+      <p>Design Engineering</p>
       <p>Nikhil Tiwari · 2026</p>
     </div>
   </footer>
@@ -1621,6 +1691,45 @@
       el.classList.add('active');
       document.getElementById(id).style.background = el.style.background;
     }
+
+    (function () {
+      const section = document.getElementById('gallerySection');
+      const sticky = section.querySelector('.hscroll-sticky');
+      const track = document.getElementById('hscrollTrack');
+
+      function isDesktop() {
+        return window.innerWidth > 768;
+      }
+
+      function scrollDistance() {
+        return Math.max(track.scrollWidth - sticky.clientWidth, 0);
+      }
+
+      function setHeight() {
+        if (!isDesktop()) {
+          section.style.height = 'auto';
+          return;
+        }
+        section.style.height = (window.innerHeight + scrollDistance()) + 'px';
+      }
+
+      function onScroll() {
+        if (!isDesktop()) {
+          track.style.transform = 'none';
+          return;
+        }
+        const dist = scrollDistance();
+        const maxScroll = section.offsetHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(Math.max(-section.getBoundingClientRect().top / maxScroll, 0), 1) : 0;
+        track.style.transform = `translateX(-${progress * dist}px)`;
+      }
+
+      window.addEventListener('resize', () => { setHeight(); onScroll(); });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('load', () => { setHeight(); onScroll(); });
+      setHeight();
+      onScroll();
+    })();
   </script>
 </body>
 
